@@ -2,7 +2,7 @@
 
 # হাতলেখা · HatLekha
 
-**A small, free Bangla handwriting OCR that runs directly on Android.**
+**A small, free Bangla handwriting OCR built to run directly on Android.**
 
 2.1 MB · no internet · no API key · also for web, Python and Kotlin
 
@@ -110,7 +110,7 @@ One full page of about 160 words, on one server CPU, including start-up:
 |---|---|---|
 | 1.3 s | 9 s | 13 s |
 
-Phone speed has not been measured yet. Run it on a background thread or Web Worker.
+The Android code compiles, but it has not been tested on a real phone yet, so phone speed is unknown. Run it on a background thread or Web Worker.
 
 ## Use it in your project
 
