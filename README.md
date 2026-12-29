@@ -2,13 +2,13 @@
 
 # হাতলেখা · HatLekha
 
-**Handwritten Bangla in, typed text out. Offline, on any phone or computer.**
+**Offline Bangla handwriting OCR for developers. Android, web, Python and Kotlin.**
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-1f4fa3)
 ![Model size](https://img.shields.io/badge/model-2.1_MB-1f4fa3)
 ![Status](https://img.shields.io/badge/status-beta-d8344a)
 
-[Samples](#samples) · [Quick start](#quick-start) · [Accuracy](#accuracy) · [Platforms](#use-it-in-your-project) · [Limits](#limits) · [বাংলায় পড়ুন](README.bn.md)
+[Samples](#samples) · [Install](#install) · [Accuracy](#accuracy) · [Platforms](#use-it-in-your-project) · [Limits](#limits) · [বাংলায় পড়ুন](README.bn.md)
 
 </div>
 
@@ -22,15 +22,14 @@ We wanted one small, open model that anyone could put in an app and that would w
 
 ## Who it is for
 
-| You are | What you can do with it |
-|---|---|
-| App developer | Add Bangla handwriting input to an Android, web or desktop app |
-| Student or teacher | Turn notebook pages into text you can edit and search |
-| Office or organisation | Speed up typing of handwritten letters and forms, with a person checking |
-| Library or archive | Make handwritten collections searchable |
-| Researcher | Use a small, open baseline for Bangla handwriting |
+HatLekha is a building block for developers, not a finished app.
 
-If you do not write code, open the [web demo](#try-the-web-demo): choose a photo and copy the text.
+| You are | What you can build |
+|---|---|
+| Android developer | Handwriting input for notes, forms or study apps, fully on the phone |
+| Web developer | Reading handwriting in the browser, with no upload to a server |
+| Python developer | Batch reading of scanned pages, data pipelines, back-end services |
+| Researcher | Experiments on top of a small, open baseline |
 
 ## What you get
 
@@ -47,22 +46,25 @@ Real output from the JavaScript version, not edited. Mistakes are underlined in 
 
 In the first sample at the top, the only mistake is an English name, because the model reads Bangla only. These pages are fairly neat. Slanted, crowded pages come out worse, as [Accuracy](#accuracy) explains.
 
-## Quick start
+## Install
+
+Pick the package for your platform from the [latest release](https://github.com/mahfuz4223/hatlekha/releases/latest):
+
+| Platform | Package | How |
+|---|---|---|
+| Android | [`hatlekha-android.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-android.zip) | Unzip into your project's `app/` folder |
+| Browser | [`hatlekha-web.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-web.zip) | Unzip into your site, open `example.html` through a web server |
+| Python | wheel | `pip install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0-py3-none-any.whl` |
+| Node | tarball | `npm install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0.tgz` |
+| Other | [`hatlekha-onnx.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-onnx.zip) | Load with ONNX Runtime |
+
+Then read your first page:
 
 ```bash
-git clone https://github.com/mahfuz4223/hatlekha
-cd hatlekha
-pip install .
-hatlekha page.jpg
+hatlekha page.jpg              # Python command line
 ```
 
-### Try the web demo
-
-```bash
-python -m http.server 8000     # then open http://localhost:8000/demo/
-```
-
-Choose a photo or write with your finger. The demo can also read posters and signs (experimental, tried on only 7 images).
+The full code for each platform is [below](#use-it-in-your-project).
 
 ## Accuracy
 
@@ -107,12 +109,8 @@ Phone speed has not been measured yet. Run it on a background thread or Web Work
 
 ### Android
 
-1. Copy these files into your app's source folder, for example `app/src/main/java/hatlekha/`:
-   - `kotlin/BanglaOcr.kt`
-   - `kotlin/BanglaPage.kt`
-   - `android/HatLekhaAndroid.kt`
-2. Copy `models/bangla-ocr.bin` and `models/words.txt` into `app/src/main/assets/`.
-3. Read a photo:
+1. Unzip `hatlekha-android.zip` into your project's `app/` folder. It puts three Kotlin files in `src/main/java/hatlekha/` and two model files in `src/main/assets/`.
+2. Read a photo:
 
 ```kotlin
 import hatlekha.HatLekhaAndroid
@@ -135,9 +133,7 @@ Camera photos often store their rotation in EXIF. Turn the bitmap upright before
 
 Needs Python 3.9 or newer.
 
-```bash
-pip install .
-```
+Install the wheel from the [table above](#install), then:
 
 ```python
 from hatlekha import BanglaOCR
@@ -164,7 +160,7 @@ for line in lines(ink(gray)):
 HatLekha takes greyscale pixels, so use any image library to open the file. This example uses `sharp`:
 
 ```bash
-npm install /path/to/hatlekha sharp
+npm install sharp
 ```
 
 ```js
@@ -188,7 +184,7 @@ main();
 
 ### JavaScript in the browser
 
-Serve the `js/` and `models/` folders with your site.
+Serve the `js/` and `models/` folders from `hatlekha-web.zip` with your site.
 
 ```html
 <input type="file" id="photo" accept="image/*">
@@ -221,7 +217,7 @@ document.getElementById('photo').onchange = async e => {
 </script>
 ```
 
-For a real site, run it in a Web Worker so the page stays responsive. `demo/worker.js` shows how.
+For a real site, run it in a Web Worker so the page stays responsive. [`demo/worker.js`](demo/worker.js) shows how.
 
 ### Kotlin on the JVM
 
@@ -248,7 +244,7 @@ Scale large photos down to about 1,800 pixels on the long side first.
 
 ### Other languages (ONNX)
 
-Use `models/bangla-ocr.onnx` with ONNX Runtime.
+Use `bangla-ocr.onnx` from `hatlekha-onnx.zip` with ONNX Runtime.
 
 - **Input** `image`: float32, `n x 1 x 48 x width`, values 0 to 1, white ink on black, one text line per image.
 - **Output:** CTC logits. Class 0 is blank and the rest follow the character list `CH` in `python/hatlekha/ocr.py`.

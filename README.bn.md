@@ -2,13 +2,13 @@
 
 # হাতলেখা · HatLekha
 
-**হাতে লেখা বাংলার ছবি দিন, টাইপ করা লেখা নিন। ইন্টারনেট ছাড়া, যেকোনো ফোন বা কম্পিউটারে।**
+**ডেভেলপারদের জন্য অফলাইন বাংলা হাতের লেখার OCR। Android, ওয়েব, Python ও Kotlin।**
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-1f4fa3)
 ![Model size](https://img.shields.io/badge/model-2.1_MB-1f4fa3)
 ![Status](https://img.shields.io/badge/status-beta-d8344a)
 
-[নমুনা](#নমুনা) · [শুরু করুন](#শুরু-করুন) · [কতটা ঠিক পড়ে](#কতটা-ঠিক-পড়ে) · [সীমাবদ্ধতা](#সীমাবদ্ধতা) · [Read in English](README.md)
+[নমুনা](#নমুনা) · [ইনস্টল](#ইনস্টল) · [কতটা ঠিক পড়ে](#কতটা-ঠিক-পড়ে) · [সীমাবদ্ধতা](#সীমাবদ্ধতা) · [Read in English](README.md)
 
 </div>
 
@@ -22,15 +22,14 @@
 
 ## কাদের জন্য
 
-| আপনি | যা করতে পারবেন |
-|---|---|
-| অ্যাপ ডেভেলপার | Android, ওয়েব বা ডেস্কটপ অ্যাপে বাংলা হাতের লেখা পড়ার সুবিধা দেওয়া |
-| ছাত্র বা শিক্ষক | খাতার পাতা থেকে এমন লেখা পাওয়া, যা বদলানো ও খোঁজা যায় |
-| অফিস বা প্রতিষ্ঠান | হাতে লেখা চিঠি ও ফর্ম তাড়াতাড়ি টাইপ করা, মানুষ দিয়ে মিলিয়ে |
-| লাইব্রেরি বা আর্কাইভ | হাতে লেখা সংগ্রহে খোঁজার ব্যবস্থা করা |
-| গবেষক | বাংলা হাতের লেখার একটা ছোট, খোলা মডেল থেকে কাজ শুরু করা |
+হাতলেখা ডেভেলপারদের জন্য, তৈরি কোনো অ্যাপ নয়।
 
-কোড না জানলে [ওয়েব ডেমো](#ওয়েব-ডেমো) খুলুন, ছবি দিন, লেখা কপি করুন।
+| আপনি | যা বানাতে পারবেন |
+|---|---|
+| Android ডেভেলপার | নোট, ফর্ম বা পড়ার অ্যাপে হাতের লেখা পড়া, পুরোটা ফোনেই |
+| ওয়েব ডেভেলপার | ব্রাউজারেই হাতের লেখা পড়া, সার্ভারে ছবি না পাঠিয়ে |
+| Python ডেভেলপার | একসাথে অনেক স্ক্যান করা পাতা পড়া, ডেটার কাজ, সার্ভার |
+| গবেষক | একটা ছোট, খোলা মডেল থেকে নতুন পরীক্ষা |
 
 ## কী পাবেন
 
@@ -47,22 +46,25 @@ JavaScript সংস্করণের আসল ফল, হাতে বদল�
 
 ওপরের প্রথম নমুনায় ভুল শুধু একটা ইংরেজি নামে, কারণ মডেল শুধু বাংলা পড়ে। এই পাতাগুলো বেশ পরিষ্কার। বাঁকা ও ঘিঞ্জি লেখায় ফল খারাপ হয়, বিস্তারিত [এখানে](#কতটা-ঠিক-পড়ে)।
 
-## শুরু করুন
+## ইনস্টল
+
+[সর্বশেষ release](https://github.com/mahfuz4223/hatlekha/releases/latest) থেকে নিজের প্ল্যাটফর্মের প্যাকেজ নিন:
+
+| প্ল্যাটফর্ম | প্যাকেজ | যা করবেন |
+|---|---|---|
+| Android | [`hatlekha-android.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-android.zip) | প্রজেক্টের `app/` ফোল্ডারে unzip করুন |
+| ব্রাউজার | [`hatlekha-web.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-web.zip) | সাইটে unzip করে ওয়েব সার্ভার দিয়ে `example.html` খুলুন |
+| Python | wheel | `pip install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0-py3-none-any.whl` |
+| Node | tarball | `npm install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0.tgz` |
+| অন্য ভাষা | [`hatlekha-onnx.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-onnx.zip) | ONNX Runtime দিয়ে চালান |
+
+তারপর প্রথম পাতা পড়ান:
 
 ```bash
-git clone https://github.com/mahfuz4223/hatlekha
-cd hatlekha
-pip install .
-hatlekha page.jpg
+hatlekha page.jpg              # Python command line
 ```
 
-### ওয়েব ডেমো
-
-```bash
-python -m http.server 8000     # তারপর খুলুন http://localhost:8000/demo/
-```
-
-ছবি বাছুন বা আঙুলে লিখুন। পোস্টার ও সাইনবোর্ডও পড়তে পারে (পরীক্ষামূলক, মাত্র ৭টা ছবিতে দেখা)।
+প্রতিটা প্ল্যাটফর্মের পুরো কোড [নিচে](#নিজের-প্রজেক্টে-ব্যবহার)।
 
 ## কতটা ঠিক পড়ে
 
@@ -107,12 +109,8 @@ python -m http.server 8000     # তারপর খুলুন http://localhos
 
 ### Android
 
-1. এই তিনটা ফাইল অ্যাপের কোডের ফোল্ডারে কপি করুন, যেমন `app/src/main/java/hatlekha/`:
-   - `kotlin/BanglaOcr.kt`
-   - `kotlin/BanglaPage.kt`
-   - `android/HatLekhaAndroid.kt`
-2. `models/bangla-ocr.bin` ও `models/words.txt` রাখুন `app/src/main/assets/`-এ।
-3. ছবি পড়ান:
+1. `hatlekha-android.zip` প্রজেক্টের `app/` ফোল্ডারে unzip করুন। তিনটা Kotlin ফাইল `src/main/java/hatlekha/`-এ আর দুইটা মডেল ফাইল `src/main/assets/`-এ বসে যাবে।
+2. ছবি পড়ান:
 
 ```kotlin
 import hatlekha.HatLekhaAndroid
@@ -135,9 +133,7 @@ OCR-এর জন্য আলাদা Gradle dependency, ইন্টারন
 
 Python 3.9 বা নতুন লাগবে।
 
-```bash
-pip install .
-```
+[ওপরের তালিকার](#ইনস্টল) wheel ইনস্টল করুন, তারপর:
 
 ```python
 from hatlekha import BanglaOCR
@@ -164,7 +160,7 @@ for line in lines(ink(gray)):
 HatLekha সাদা-কালো পিক্সেল নেয়, তাই ছবি খুলতে যেকোনো লাইব্রেরি নিন। এখানে `sharp`:
 
 ```bash
-npm install /path/to/hatlekha sharp
+npm install sharp
 ```
 
 ```js
@@ -188,7 +184,7 @@ main();
 
 ### ব্রাউজারে JavaScript
 
-সাইটের সাথে `js/` ও `models/` ফোল্ডার রাখুন।
+সাইটের সাথে `hatlekha-web.zip`-এর `js/` ও `models/` ফোল্ডার রাখুন।
 
 ```html
 <input type="file" id="photo" accept="image/*">
@@ -221,7 +217,7 @@ document.getElementById('photo').onchange = async e => {
 </script>
 ```
 
-আসল সাইটে Web Worker-এ চালান, তাহলে পেজ আটকাবে না। উদাহরণ: `demo/worker.js`।
+আসল সাইটে Web Worker-এ চালান, তাহলে পেজ আটকাবে না। উদাহরণ: [`demo/worker.js`](demo/worker.js)।
 
 ### Kotlin (JVM)
 
@@ -248,7 +244,7 @@ fun main() {
 
 ### অন্য ভাষা (ONNX)
 
-ONNX Runtime দিয়ে `models/bangla-ocr.onnx` চালান।
+ONNX Runtime দিয়ে `hatlekha-onnx.zip`-এর `bangla-ocr.onnx` চালান।
 
 - **ইনপুট** `image`: float32, `n x 1 x 48 x width`, মান 0 থেকে 1, কালো পটে সাদা কালি, প্রতি ছবিতে এক লাইন।
 - **আউটপুট:** CTC logits। ক্লাস 0 ফাঁকা, বাকিগুলো `python/hatlekha/ocr.py`-এর `CH` তালিকার ক্রমে।

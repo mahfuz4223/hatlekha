@@ -21,3 +21,4 @@ packages = ["python/hatlekha"]
 "models/bangla-ocr.onnx" = "hatlekha/models/bangla-ocr.onnx"
 "models/words.txt" = "hatlekha/models/words.txt"
 "NOTICE" = "hatlekha/NOTICE"
+"LICENSE" = "hatlekha/LICENSE"
