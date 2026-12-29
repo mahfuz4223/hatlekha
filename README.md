@@ -2,14 +2,16 @@
 
 # হাতলেখা · HatLekha
 
-**Offline Bangla handwriting OCR for developers. Android, web, Python and Kotlin.**
+**A small, free Bangla handwriting OCR that runs directly on Android.**
+
+2.1 MB · no internet · no API key · also for web, Python and Kotlin
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-1f4fa3)
 ![Model size](https://img.shields.io/badge/model-2.1_MB-1f4fa3)
 ![Status](https://img.shields.io/badge/status-beta-d8344a)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-model-ffd21e)](https://huggingface.co/mahfuz4223/hatlekha)
 
-[Samples](#samples) · [Install](#install) · [Accuracy](#accuracy) · [Platforms](#use-it-in-your-project) · [Limits](#limits) · [বাংলায় পড়ুন](README.bn.md)
+[Why](#why-we-built-it) · [Samples](#samples) · [Install](#install) · [Accuracy](#accuracy) · [Platforms](#use-it-in-your-project) · [Limits](#limits) · [বাংলায় পড়ুন](README.bn.md)
 
 </div>
 
@@ -17,9 +19,22 @@
 
 ## Why we built it
 
-A lot of Bangla still lives on paper: class notes, letters, forms, old records. You cannot search it, edit it or share it as text until someone types it out by hand.
+**To put Bangla handwriting reading directly on an ordinary Android phone, free.**
 
-We wanted one small, open model that anyone could put in an app and that would work without a server, an internet connection or an expensive phone. So we focused on the hard part, real people's handwriting, and kept the model at 2.1 MB.
+We looked for a model we could simply drop into an Android app, and kept hitting the same walls:
+
+| Option | The problem on a phone |
+|---|---|
+| Large AI models | Most Bangla ones we found are hundreds of MB to several GB, too heavy to ship inside an app |
+| Cloud OCR services | Need internet, send the photo to a server, and charge after a free limit |
+| Google ML Kit, on-device | [Text recognition v2](https://developers.google.com/ml-kit/vision/text-recognition/v2) covers Latin, Chinese, Devanagari, Japanese and Korean, but not the Bangla script |
+| **HatLekha** | **2.1 MB, works offline, free and open source** |
+
+So we built a small one. The model is trained for one job, reading handwritten Bangla, and everything else was kept out to keep it light. You can bundle it in your app, and your users never need an account, an API key or a connection.
+
+Large models can do things HatLekha cannot, such as reading English or mixed layouts. We have not compared accuracy with them. Choose HatLekha when size, cost or privacy matters most.
+
+<sub>Checked in December 2026.</sub>
 
 ## Who it is for
 
