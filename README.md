@@ -1,15 +1,68 @@
-# HatLekha · হাতলেখা
+<div align="center">
 
-Turn photos of handwritten Bangla into typed text. HatLekha runs fully offline on Android, in Python, in the browser, in Node and on any JVM. The model is 2.1 MB.
+# হাতলেখা · HatLekha
 
-[বাংলায় পড়ুন](README.bn.md)
+**Handwritten Bangla in, typed text out. Offline, on any phone or computer.**
 
-- **Small:** 2.1 MB model, about 4.4 MB with the word lists.
-- **Private:** the photo never leaves the device.
-- **Light:** the JavaScript and Kotlin versions have no dependencies.
-- **Whole pages:** it finds the lines, reads them and returns the text in order.
+![License](https://img.shields.io/badge/license-Apache--2.0-1f4fa3)
+![Model size](https://img.shields.io/badge/model-2.1_MB-1f4fa3)
+![Status](https://img.shields.io/badge/status-beta-d8344a)
 
-> Status: beta (0.4.0). Check the output before you rely on it.
+[Samples](#samples) · [Quick start](#quick-start) · [Accuracy](#accuracy) · [Platforms](#use-it-in-your-project) · [Limits](#limits) · [বাংলায় পড়ুন](README.bn.md)
+
+</div>
+
+![A photo of handwritten Bangla on the left and the text HatLekha read from it on the right](docs/sample-1.png)
+
+## Why we built it
+
+A lot of Bangla still lives on paper: class notes, letters, forms, old records. You cannot search it, edit it or share it as text until someone types it out by hand.
+
+We wanted one small, open model that anyone could put in an app and that would work without a server, an internet connection or an expensive phone. So we focused on the hard part, real people's handwriting, and kept the model at 2.1 MB.
+
+## Who it is for
+
+| You are | What you can do with it |
+|---|---|
+| App developer | Add Bangla handwriting input to an Android, web or desktop app |
+| Student or teacher | Turn notebook pages into text you can edit and search |
+| Office or organisation | Speed up typing of handwritten letters and forms, with a person checking |
+| Library or archive | Make handwritten collections searchable |
+| Researcher | Use a small, open baseline for Bangla handwriting |
+
+If you do not write code, open the [web demo](#try-the-web-demo): choose a photo and copy the text.
+
+## What you get
+
+- **Small.** 2.1 MB model, about 4.4 MB with the word lists.
+- **Private.** The photo never leaves the device.
+- **No dependencies** in the JavaScript and Kotlin versions.
+- **Whole pages.** It finds the lines and returns the text in order.
+
+## Samples
+
+Real output from the JavaScript version, not edited. Mistakes are underlined in red.
+
+![Second sample: handwriting on the left, output on the right, with three mistakes underlined](docs/sample-2.png)
+
+In the first sample at the top, the only mistake is an English name, because the model reads Bangla only. These pages are fairly neat. Slanted, crowded pages come out worse, as [Accuracy](#accuracy) explains.
+
+## Quick start
+
+```bash
+git clone https://github.com/mahfuz4223/hatlekha
+cd hatlekha
+pip install .
+hatlekha page.jpg
+```
+
+### Try the web demo
+
+```bash
+python -m http.server 8000     # then open http://localhost:8000/demo/
+```
+
+Choose a photo or write with your finger. The demo can also read posters and signs (experimental, tried on only 7 images).
 
 ## Accuracy
 
@@ -41,7 +94,7 @@ One full page of about 160 words, on one server CPU, including start-up:
 
 Phone speed has not been measured yet. Run it on a background thread or Web Worker.
 
-## Where you can use it
+## Use it in your project
 
 | You are building | Use |
 |---|---|
@@ -52,16 +105,7 @@ Phone speed has not been measured yet. Run it on a background thread or Web Work
 | Kotlin desktop or server app | [Kotlin](#kotlin-on-the-jvm) |
 | iOS, Flutter, C++, C#, Rust | [ONNX model](#other-languages-onnx) |
 
-Good fits: typing up notebooks, letters and forms, note-taking apps, and making handwritten archives searchable.
-
-## Get the files
-
-```bash
-git clone https://github.com/mahfuz4223/hatlekha
-cd hatlekha
-```
-
-## Android
+### Android
 
 1. Copy these files into your app's source folder, for example `app/src/main/java/hatlekha/`:
    - `kotlin/BanglaOcr.kt`
@@ -87,13 +131,12 @@ No Gradle dependency, internet permission or NDK is needed for the OCR itself. T
 
 Camera photos often store their rotation in EXIF. Turn the bitmap upright before calling `read`.
 
-## Python
+### Python
 
 Needs Python 3.9 or newer.
 
 ```bash
 pip install .
-hatlekha page.jpg
 ```
 
 ```python
@@ -116,7 +159,7 @@ for line in lines(ink(gray)):
         print(word, round(confidence, 2))
 ```
 
-## JavaScript in Node
+### JavaScript in Node
 
 HatLekha takes greyscale pixels, so use any image library to open the file. This example uses `sharp`:
 
@@ -143,7 +186,7 @@ async function main() {
 main();
 ```
 
-## JavaScript in the browser
+### JavaScript in the browser
 
 Serve the `js/` and `models/` folders with your site.
 
@@ -178,15 +221,9 @@ document.getElementById('photo').onchange = async e => {
 </script>
 ```
 
-For a real site, run it in a Web Worker so the page stays responsive. `demo/` shows how, and also lets you write with a finger:
+For a real site, run it in a Web Worker so the page stays responsive. `demo/worker.js` shows how.
 
-```bash
-python -m http.server 8000     # then open http://localhost:8000/demo/
-```
-
-The demo can also read posters and signs (experimental, tried on only 7 images).
-
-## Kotlin on the JVM
+### Kotlin on the JVM
 
 Add `kotlin/BanglaOcr.kt` and `kotlin/BanglaPage.kt` to your project. No other library is needed.
 
@@ -209,7 +246,7 @@ fun main() {
 
 Scale large photos down to about 1,800 pixels on the long side first.
 
-## Other languages (ONNX)
+### Other languages (ONNX)
 
 Use `models/bangla-ocr.onnx` with ONNX Runtime.
 
@@ -238,7 +275,12 @@ That file also has the line finding and decoding steps to port. The model writes
 | `python/` `js/` `kotlin/` `android/` | One implementation per platform |
 | `demo/` | Web demo that runs in the browser |
 | `tests/` | Quick checks |
+| `docs/` | Sample images |
+
+## Contributing
+
+Found a page it reads badly? Open an issue with the photo and the correct text, as long as the photo is yours to share and has no private details.
 
 ## License
 
-Code and OCR model: [Apache 2.0](LICENSE). The word-list files are CC BY-SA 4.0. If you ship the models in your app, include [NOTICE](NOTICE).
+Code and OCR model: [Apache 2.0](LICENSE). The word-list files are CC BY-SA 4.0. If you ship the models in your app, include [NOTICE](NOTICE). Sample image credits are there too.

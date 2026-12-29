@@ -29,3 +29,7 @@ models/text-find.bin (and the copy in demo/text-find-model.js)
   Authors, Apache License 2.0. Changed: converted to a smaller graph with
   8-bit weights.
   https://github.com/PaddlePaddle/PaddleOCR
+
+docs/sample-1.png, docs/sample-2.png
+  Handwriting from BN-HTRd (credited above, CC BY 4.0). Changed: cropped and
+  shown beside the model's output.
