@@ -48,15 +48,15 @@ JavaScript সংস্করণের আসল ফল, হাতে বদল�
 
 ## ইনস্টল
 
-[সর্বশেষ release](https://github.com/mahfuz4223/hatlekha/releases/latest) থেকে নিজের প্ল্যাটফর্মের প্যাকেজ নিন:
+| প্ল্যাটফর্ম | যা করবেন |
+|---|---|
+| Python | `pip install git+https://github.com/mahfuz4223/hatlekha` |
+| Node | `npm install github:mahfuz4223/hatlekha` |
+| Android | অ্যাপে পাঁচটা ফাইল কপি করুন, দেখুন [Android](#android) |
+| ব্রাউজার | সাইটে `js/` ও `models/` ফোল্ডার কপি করুন, দেখুন [ব্রাউজার](#ব্রাউজারে-javascript) |
+| অন্য ভাষা | `models/bangla-ocr.onnx` ব্যবহার করুন, দেখুন [ONNX](#অন্য-ভাষা-onnx) |
 
-| প্ল্যাটফর্ম | প্যাকেজ | যা করবেন |
-|---|---|---|
-| Android | [`hatlekha-android.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-android.zip) | প্রজেক্টের `app/` ফোল্ডারে unzip করুন |
-| ব্রাউজার | [`hatlekha-web.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-web.zip) | সাইটে unzip করে ওয়েব সার্ভার দিয়ে `example.html` খুলুন |
-| Python | wheel | `pip install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0-py3-none-any.whl` |
-| Node | tarball | `npm install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0.tgz` |
-| অন্য ভাষা | [`hatlekha-onnx.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-onnx.zip) | ONNX Runtime দিয়ে চালান |
+Android, ব্রাউজার ও ONNX-এর ফাইল পেতে `git clone https://github.com/mahfuz4223/hatlekha` চালান, অথবা [ZIP নামান](https://github.com/mahfuz4223/hatlekha/archive/refs/heads/main.zip)।
 
 তারপর প্রথম পাতা পড়ান:
 
@@ -109,8 +109,12 @@ hatlekha page.jpg              # Python command line
 
 ### Android
 
-1. `hatlekha-android.zip` প্রজেক্টের `app/` ফোল্ডারে unzip করুন। তিনটা Kotlin ফাইল `src/main/java/hatlekha/`-এ আর দুইটা মডেল ফাইল `src/main/assets/`-এ বসে যাবে।
-2. ছবি পড়ান:
+1. এই ফাইলগুলো `app/src/main/java/hatlekha/`-এ কপি করুন:
+   - `kotlin/BanglaOcr.kt`
+   - `kotlin/BanglaPage.kt`
+   - `android/HatLekhaAndroid.kt`
+2. `models/bangla-ocr.bin` ও `models/words.txt` রাখুন `app/src/main/assets/`-এ।
+3. ছবি পড়ান:
 
 ```kotlin
 import hatlekha.HatLekhaAndroid
@@ -133,7 +137,9 @@ OCR-এর জন্য আলাদা Gradle dependency, ইন্টারন
 
 Python 3.9 বা নতুন লাগবে।
 
-[ওপরের তালিকার](#ইনস্টল) wheel ইনস্টল করুন, তারপর:
+```bash
+pip install git+https://github.com/mahfuz4223/hatlekha
+```
 
 ```python
 from hatlekha import BanglaOCR
@@ -160,7 +166,7 @@ for line in lines(ink(gray)):
 HatLekha সাদা-কালো পিক্সেল নেয়, তাই ছবি খুলতে যেকোনো লাইব্রেরি নিন। এখানে `sharp`:
 
 ```bash
-npm install sharp
+npm install github:mahfuz4223/hatlekha sharp
 ```
 
 ```js
@@ -184,7 +190,7 @@ main();
 
 ### ব্রাউজারে JavaScript
 
-সাইটের সাথে `hatlekha-web.zip`-এর `js/` ও `models/` ফোল্ডার রাখুন।
+সাইটের সাথে `js/` ও `models/` ফোল্ডার রাখুন।
 
 ```html
 <input type="file" id="photo" accept="image/*">
@@ -244,7 +250,7 @@ fun main() {
 
 ### অন্য ভাষা (ONNX)
 
-ONNX Runtime দিয়ে `hatlekha-onnx.zip`-এর `bangla-ocr.onnx` চালান।
+ONNX Runtime দিয়ে `models/bangla-ocr.onnx` চালান।
 
 - **ইনপুট** `image`: float32, `n x 1 x 48 x width`, মান 0 থেকে 1, কালো পটে সাদা কালি, প্রতি ছবিতে এক লাইন।
 - **আউটপুট:** CTC logits। ক্লাস 0 ফাঁকা, বাকিগুলো `python/hatlekha/ocr.py`-এর `CH` তালিকার ক্রমে।

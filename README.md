@@ -48,15 +48,15 @@ In the first sample at the top, the only mistake is an English name, because the
 
 ## Install
 
-Pick the package for your platform from the [latest release](https://github.com/mahfuz4223/hatlekha/releases/latest):
+| Platform | How |
+|---|---|
+| Python | `pip install git+https://github.com/mahfuz4223/hatlekha` |
+| Node | `npm install github:mahfuz4223/hatlekha` |
+| Android | Copy five files into your app, see [Android](#android) |
+| Browser | Copy the `js/` and `models/` folders into your site, see [Browser](#javascript-in-the-browser) |
+| Other | Use `models/bangla-ocr.onnx`, see [ONNX](#other-languages-onnx) |
 
-| Platform | Package | How |
-|---|---|---|
-| Android | [`hatlekha-android.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-android.zip) | Unzip into your project's `app/` folder |
-| Browser | [`hatlekha-web.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-web.zip) | Unzip into your site, open `example.html` through a web server |
-| Python | wheel | `pip install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0-py3-none-any.whl` |
-| Node | tarball | `npm install https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-0.4.0.tgz` |
-| Other | [`hatlekha-onnx.zip`](https://github.com/mahfuz4223/hatlekha/releases/download/v0.4.0/hatlekha-onnx.zip) | Load with ONNX Runtime |
+For Android, browser and ONNX, get the files with `git clone https://github.com/mahfuz4223/hatlekha` or [download the ZIP](https://github.com/mahfuz4223/hatlekha/archive/refs/heads/main.zip).
 
 Then read your first page:
 
@@ -109,8 +109,12 @@ Phone speed has not been measured yet. Run it on a background thread or Web Work
 
 ### Android
 
-1. Unzip `hatlekha-android.zip` into your project's `app/` folder. It puts three Kotlin files in `src/main/java/hatlekha/` and two model files in `src/main/assets/`.
-2. Read a photo:
+1. Copy these files into `app/src/main/java/hatlekha/`:
+   - `kotlin/BanglaOcr.kt`
+   - `kotlin/BanglaPage.kt`
+   - `android/HatLekhaAndroid.kt`
+2. Copy `models/bangla-ocr.bin` and `models/words.txt` into `app/src/main/assets/`.
+3. Read a photo:
 
 ```kotlin
 import hatlekha.HatLekhaAndroid
@@ -133,7 +137,9 @@ Camera photos often store their rotation in EXIF. Turn the bitmap upright before
 
 Needs Python 3.9 or newer.
 
-Install the wheel from the [table above](#install), then:
+```bash
+pip install git+https://github.com/mahfuz4223/hatlekha
+```
 
 ```python
 from hatlekha import BanglaOCR
@@ -160,7 +166,7 @@ for line in lines(ink(gray)):
 HatLekha takes greyscale pixels, so use any image library to open the file. This example uses `sharp`:
 
 ```bash
-npm install sharp
+npm install github:mahfuz4223/hatlekha sharp
 ```
 
 ```js
@@ -184,7 +190,7 @@ main();
 
 ### JavaScript in the browser
 
-Serve the `js/` and `models/` folders from `hatlekha-web.zip` with your site.
+Serve the `js/` and `models/` folders with your site.
 
 ```html
 <input type="file" id="photo" accept="image/*">
@@ -244,7 +250,7 @@ Scale large photos down to about 1,800 pixels on the long side first.
 
 ### Other languages (ONNX)
 
-Use `bangla-ocr.onnx` from `hatlekha-onnx.zip` with ONNX Runtime.
+Use `models/bangla-ocr.onnx` with ONNX Runtime.
 
 - **Input** `image`: float32, `n x 1 x 48 x width`, values 0 to 1, white ink on black, one text line per image.
 - **Output:** CTC logits. Class 0 is blank and the rest follow the character list `CH` in `python/hatlekha/ocr.py`.
