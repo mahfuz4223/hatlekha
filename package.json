@@ -1,6 +1,6 @@
 {
   "name": "hatlekha",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Offline OCR for handwritten Bangla. 2.1 MB model, no dependencies.",
   "main": "js/index.js",
   "files": ["js", "models", "NOTICE"],

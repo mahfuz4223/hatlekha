@@ -7,6 +7,7 @@
 ![License](https://img.shields.io/badge/license-Apache--2.0-1f4fa3)
 ![Model size](https://img.shields.io/badge/model-2.1_MB-1f4fa3)
 ![Status](https://img.shields.io/badge/status-beta-d8344a)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-model-ffd21e)](https://huggingface.co/mahfuz4223/hatlekha)
 
 [Samples](#samples) · [Install](#install) · [Accuracy](#accuracy) · [Platforms](#use-it-in-your-project) · [Limits](#limits) · [বাংলায় পড়ুন](README.bn.md)
 
@@ -33,7 +34,7 @@ HatLekha is a building block for developers, not a finished app.
 
 ## What you get
 
-- **Small.** 2.1 MB model, about 4.4 MB with the word lists.
+- **Small.** 2.1 MB model, about 4.5 MB with the word lists.
 - **Private.** The photo never leaves the device.
 - **No dependencies** in the JavaScript and Kotlin versions.
 - **Whole pages.** It finds the lines and returns the text in order.
@@ -52,11 +53,11 @@ In the first sample at the top, the only mistake is an English name, because the
 |---|---|
 | Python | `pip install git+https://github.com/mahfuz4223/hatlekha` |
 | Node | `npm install github:mahfuz4223/hatlekha` |
-| Android | Copy five files into your app, see [Android](#android) |
-| Browser | Copy the `js/` and `models/` folders into your site, see [Browser](#javascript-in-the-browser) |
+| Android | Unzip [`hatlekha-android.zip`](packages/hatlekha-android.zip) into your `app/` folder, see [Android](#android) |
+| Browser | Unzip [`hatlekha-web.zip`](packages/hatlekha-web.zip) into your site and open `example.html` through a web server, see [Browser](#javascript-in-the-browser) |
 | Other | Use `models/bangla-ocr.onnx`, see [ONNX](#other-languages-onnx) |
 
-For Android, browser and ONNX, get the files with `git clone https://github.com/mahfuz4223/hatlekha` or [download the ZIP](https://github.com/mahfuz4223/hatlekha/archive/refs/heads/main.zip).
+The model files are also on [Hugging Face](https://huggingface.co/mahfuz4223/hatlekha). To get everything, run `git clone https://github.com/mahfuz4223/hatlekha`.
 
 Then read your first page:
 
@@ -72,19 +73,19 @@ Measured on handwriting from people whose writing was not used in training.
 
 | Test | Words correct | Character error |
 |---|---|---|
-| 40 full pages | **89.4%** | 6.5% |
+| 40 full pages | **89.3%** | 6.7% |
 | 1,000 single words | **92.8%** | not listed |
-| 477 phone photos from 457 people | **85.8%** | 6.0% |
+| 477 phone photos from 457 people | **86.0%** | 6.0% |
 
 The table is for the JavaScript version. On the same 1,000 words, all three versions are nearly equal:
 
 | JavaScript | Python | Kotlin |
 |---|---|---|
-| 92.8% | 92.7% | 92.9% |
+| 92.8% | 92.5% | 92.7% |
 
 On full pages, Python and Kotlin can score lower than JavaScript, because only JavaScript straightens slanted lines and uses neighbouring words.
 
-Some word-list settings were tuned on these tests, so expect slightly lower results in real use. Hard pages can score far lower: in a check of three sample pages, one came out at about 42%. An earlier version scored about 70% on pages from a completely different source.
+Some word-list settings were tuned on these tests, so expect slightly lower results in real use. Hard pages can score far lower: in a check of three sample pages, one came out at about 41%. An earlier version scored about 70% on pages from a completely different source.
 
 ### Speed
 
@@ -109,12 +110,8 @@ Phone speed has not been measured yet. Run it on a background thread or Web Work
 
 ### Android
 
-1. Copy these files into `app/src/main/java/hatlekha/`:
-   - `kotlin/BanglaOcr.kt`
-   - `kotlin/BanglaPage.kt`
-   - `android/HatLekhaAndroid.kt`
-2. Copy `models/bangla-ocr.bin` and `models/words.txt` into `app/src/main/assets/`.
-3. Read a photo:
+1. Unzip [`hatlekha-android.zip`](packages/hatlekha-android.zip) into your project's `app/` folder. It adds three Kotlin files under `src/main/java/hatlekha/`, and the model and word list under `src/main/assets/`.
+2. Read a photo:
 
 ```kotlin
 import hatlekha.HatLekhaAndroid
@@ -275,6 +272,7 @@ That file also has the line finding and decoding steps to port. The model writes
 |---|---|
 | `models/` | OCR model (`.bin`, `.onnx`), word list, word pairs, text finder |
 | `python/` `js/` `kotlin/` `android/` | One implementation per platform |
+| `packages/` | Ready-made zips for Android and the browser |
 | `demo/` | Web demo that runs in the browser |
 | `tests/` | Quick checks |
 | `docs/` | Sample images |

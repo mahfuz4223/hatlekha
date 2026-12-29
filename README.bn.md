@@ -7,6 +7,7 @@
 ![License](https://img.shields.io/badge/license-Apache--2.0-1f4fa3)
 ![Model size](https://img.shields.io/badge/model-2.1_MB-1f4fa3)
 ![Status](https://img.shields.io/badge/status-beta-d8344a)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-model-ffd21e)](https://huggingface.co/mahfuz4223/hatlekha)
 
 [নমুনা](#নমুনা) · [ইনস্টল](#ইনস্টল) · [কতটা ঠিক পড়ে](#কতটা-ঠিক-পড়ে) · [সীমাবদ্ধতা](#সীমাবদ্ধতা) · [Read in English](README.md)
 
@@ -33,7 +34,7 @@
 
 ## কী পাবেন
 
-- **ছোট:** মডেল ২.১ MB, শব্দতালিকাসহ প্রায় ৪.৪ MB।
+- **ছোট:** মডেল ২.১ MB, শব্দতালিকাসহ প্রায় ৪.৫ MB।
 - **গোপনীয়:** ছবি ডিভাইসের বাইরে যায় না।
 - **লাইব্রেরি লাগে না** JavaScript ও Kotlin সংস্করণে।
 - **পুরো পাতা পড়ে:** লাইন খুঁজে সাজিয়ে লেখা দেয়।
@@ -52,11 +53,11 @@ JavaScript সংস্করণের আসল ফল, হাতে বদল�
 |---|---|
 | Python | `pip install git+https://github.com/mahfuz4223/hatlekha` |
 | Node | `npm install github:mahfuz4223/hatlekha` |
-| Android | অ্যাপে পাঁচটা ফাইল কপি করুন, দেখুন [Android](#android) |
-| ব্রাউজার | সাইটে `js/` ও `models/` ফোল্ডার কপি করুন, দেখুন [ব্রাউজার](#ব্রাউজারে-javascript) |
+| Android | প্রজেক্টের `app/` ফোল্ডারে [`hatlekha-android.zip`](packages/hatlekha-android.zip) unzip করুন, দেখুন [Android](#android) |
+| ব্রাউজার | সাইটে [`hatlekha-web.zip`](packages/hatlekha-web.zip) unzip করে ওয়েব সার্ভার দিয়ে `example.html` খুলুন, দেখুন [ব্রাউজার](#ব্রাউজারে-javascript) |
 | অন্য ভাষা | `models/bangla-ocr.onnx` ব্যবহার করুন, দেখুন [ONNX](#অন্য-ভাষা-onnx) |
 
-Android, ব্রাউজার ও ONNX-এর ফাইল পেতে `git clone https://github.com/mahfuz4223/hatlekha` চালান, অথবা [ZIP নামান](https://github.com/mahfuz4223/hatlekha/archive/refs/heads/main.zip)।
+মডেল ফাইলগুলো [Hugging Face](https://huggingface.co/mahfuz4223/hatlekha)-এও আছে। সব একসাথে পেতে `git clone https://github.com/mahfuz4223/hatlekha` চালান।
 
 তারপর প্রথম পাতা পড়ান:
 
@@ -72,19 +73,19 @@ hatlekha page.jpg              # Python command line
 
 | পরীক্ষা | শব্দ ঠিক | অক্ষর ভুল |
 |---|---|---|
-| ৪০টা পুরো পাতা | **৮৯.৪%** | ৬.৫% |
+| ৪০টা পুরো পাতা | **৮৯.৩%** | ৬.৭% |
 | ১,০০০টা আলাদা শব্দ | **৯২.৮%** | দেওয়া হয়নি |
-| ৪৫৭ জনের ফোনে তোলা ৪৭৭টা ছবি | **৮৫.৮%** | ৬.০% |
+| ৪৫৭ জনের ফোনে তোলা ৪৭৭টা ছবি | **৮৬.০%** | ৬.০% |
 
 ওপরের ফল JavaScript সংস্করণের। একই ১,০০০ শব্দে তিন সংস্করণ প্রায় সমান:
 
 | JavaScript | Python | Kotlin |
 |---|---|---|
-| ৯২.৮% | ৯২.৭% | ৯২.৯% |
+| ৯২.৮% | ৯২.৫% | ৯২.৭% |
 
 পুরো পাতায় Python ও Kotlin-এর ফল কম হতে পারে। বাঁকা লাইন সোজা করা আর পাশের শব্দ মিলিয়ে দেখা এখন শুধু JavaScript-এ আছে।
 
-শব্দতালিকার কিছু সেটিং এই পরীক্ষাগুলো দেখেই ঠিক করা, তাই আসল ব্যবহারে ফল একটু কম হতে পারে। কঠিন পাতায় ফল অনেক কমে: তিনটা নমুনা পাতার একটায় প্রায় ৪২% এসেছে। আগের এক সংস্করণ সম্পূর্ণ অন্য উৎসের পাতায় প্রায় ৭০% পেয়েছিল।
+শব্দতালিকার কিছু সেটিং এই পরীক্ষাগুলো দেখেই ঠিক করা, তাই আসল ব্যবহারে ফল একটু কম হতে পারে। কঠিন পাতায় ফল অনেক কমে: তিনটা নমুনা পাতার একটায় প্রায় ৪১% এসেছে। আগের এক সংস্করণ সম্পূর্ণ অন্য উৎসের পাতায় প্রায় ৭০% পেয়েছিল।
 
 ### গতি
 
@@ -109,12 +110,8 @@ hatlekha page.jpg              # Python command line
 
 ### Android
 
-1. এই ফাইলগুলো `app/src/main/java/hatlekha/`-এ কপি করুন:
-   - `kotlin/BanglaOcr.kt`
-   - `kotlin/BanglaPage.kt`
-   - `android/HatLekhaAndroid.kt`
-2. `models/bangla-ocr.bin` ও `models/words.txt` রাখুন `app/src/main/assets/`-এ।
-3. ছবি পড়ান:
+1. [`hatlekha-android.zip`](packages/hatlekha-android.zip) প্রজেক্টের `app/` ফোল্ডারে unzip করুন। তিনটা Kotlin ফাইল `src/main/java/hatlekha/`-এ, আর মডেল ও শব্দতালিকা `src/main/assets/`-এ বসে যাবে।
+2. ছবি পড়ান:
 
 ```kotlin
 import hatlekha.HatLekhaAndroid
