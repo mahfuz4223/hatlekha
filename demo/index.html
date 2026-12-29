@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><title>হাতের লেখা থেকে টাইপ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--cover:light-dark(#1f4fa3,#142f63);--bg:light-dark(#fff,#15181f);--ink:light-dark(#17213a,#e9edf6);--rule:light-dark(#b9d0f0,#2c3d5c);--red:light-dark(#d8344a,#ff7185);--soft:light-dark(#fff0b8,#4a3f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri",sans-serif;overflow-x:clip}
+h1{font:400 clamp(34px,8vw,52px)/1.1 Galada,"Hind Siliguri",cursive;margin:0}
+button,.file{font:600 16px/1.3 "Hind Siliguri",sans-serif;min-height:46px;padding:10px 18px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;border:0}
+:focus-visible,.file:focus-within{outline:3px solid #ffd54a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--cover);color:#fff;padding:26px max(5vw,16px) 22px}header>div,main{max-width:1140px;margin:auto}
+header p{margin:8px 0 18px;max-width:56ch}.act{display:flex;flex-wrap:wrap;gap:10px}
+.act .file{background:#ffd54a;color:#17213a}.act button{background:#ffffff26;color:#fff}.act button[aria-pressed=true]{background:#fff;color:#1f4fa3}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<header><div><h1>হাতের লেখা থেকে টাইপ</h1><p>খাতার পাতার ছবি দিন, লেখাটা টাইপ হয়ে আসবে। ছবি আপনার ফোনেই থাকে, কোথাও যায় না।</p>
+<div class="act"><label class="file">ছবি বাছুন<input type="file" id="pic" accept="image/*"></label><button id="draw" aria-pressed="false">আঙুলে লিখুন</button></div></div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px 16px 48px;align-items:start}
+.pic{position:relative;border:1px solid var(--rule);background:#fff;border-radius:4px;overflow:hidden}.pic canvas{display:block;width:100%}#pad{touch-action:none;cursor:crosshair}
+.kind{display:flex;gap:8px;margin-bottom:10px}.kind button{background:none;color:var(--ink);border:1.5px solid var(--rule)}.kind button[aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:#fff}
+#wipe{background:none;color:var(--ink);border:1.5px solid var(--rule);margin-top:10px}
+.copybook{padding:0 12px 34px 46px;min-height:240px;background:linear-gradient(90deg,transparent 33px,var(--red) 33px 34.5px,transparent 34.5px),repeating-linear-gradient(transparent 0 37px,var(--rule) 37px 38px);font-size:19px;line-height:38px;border-top:1px solid var(--rule)}
+.copybook p{margin:0;overflow-wrap:anywhere;outline:0}.copybook mark{background:var(--soft);color:inherit;border-radius:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;min-height:46px}#copy{background:var(--cover);color:#fff}
+.note{font-size:15px;margin:16px 0 0;max-width:64ch}[hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.pic.small{max-height:52vh;overflow:auto}}
+</style>
+<main><div><div class="kind" id="kind" role="group" aria-label="ছবির ধরন"><button id="kp" aria-pressed="true">খাতা বা কাগজ</button><button id="ks" aria-pressed="false">পোস্টার বা লোগো</button></div><div class="pic small" id="shot"><canvas id="cv"></canvas></div><div id="write" hidden><div class="pic"><canvas id="pad" width="900" height="420" aria-label="লেখার জায়গা"></canvas></div><button id="wipe">মুছুন</button></div></div>
+<div><div class="bar"><span id="stat" role="status">মডেল খুলছে</span><button id="copy">কপি করুন</button></div><div class="copybook" id="out" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="পড়া লেখা"></div>
+<p class="note">হলুদ দাগের শব্দগুলোতে মডেল নিশ্চিত নয়, মিলিয়ে নিন। এখানেই লেখা ঠিক করা যায়। ভালো ফলের জন্য দিনের আলোয় সোজা করে, শুধু লেখার অংশের ছবি তুলুন। রঙিন পোস্টার বা লোগো হলে ওপরের "পোস্টার বা লোগো" বেছে নিন।</p>
+<p class="note"><a href="../NOTICE" style="color:inherit">লাইসেন্স ও কৃতজ্ঞতা</a></p></div></main>
+<script src="../js/bangla-page.js"></script><script src="../js/scene.js"></script>
+<script>{
+const straight=(img,w,h)=>{const mk=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return[c,c.getContext('2d',{willReadFrequently:true})]},[c0,x0]=mk(w,h);x0.fillStyle='#fff';x0.fillRect(0,0,w,h);x0.imageSmoothingQuality='high';x0.drawImage(img,0,0,w,h);const d=x0.getImageData(0,0,w,h).data,g=new Uint8Array(w*h),q=[[],[],[]];for(let i=0;i<g.length;i++){g[i]=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;if(i%997===0)for(const k of[0,1,2])q[k].push(d[i*4+k])}const a=BanglaPage.tilt(BanglaPage.ink(g,w,h),w,h);if(!a)return c0;const t=-a*Math.PI/180,C=Math.abs(Math.cos(t)),S=Math.abs(Math.sin(t)),W=Math.ceil(w*C+h*S),H=Math.ceil(w*S+h*C),[c1,x1]=mk(W,H);x1.fillStyle='rgb('+q.map(v=>v.sort((m,n)=>m-n)[v.length>>1])+')';x1.fillRect(0,0,W,H);x1.imageSmoothingQuality='high';x1.translate(W/2,H/2);x1.rotate(t);x1.drawImage(img,-w/2,-h/2,w,h);return c1};
+const $=i=>document.getElementById(i),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);let id=0,R=[],n=0,tot=0,base=null,t0=0;
+const cv=$('cv'),c=cv.getContext('2d',{willReadFrequently:true}),pad=$('pad'),p=pad.getContext('2d',{willReadFrequently:true});
+const W=new Worker('worker.js');W.onerror=()=>{$('stat').textContent='এই ব্রাউজারে মডেল চালু হলো না'};
+const gray=(x,w,h)=>{const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=(d[i*4]*77+d[i*4+1]*150+d[i*4+2]*29)>>8;return g};
+const go=(x,w,h,single)=>{id++;R=[];n=tot=0;t0=Date.now();$('out').replaceChildren();$('stat').textContent='লেখা খুঁজছি';const g=gray(x,w,h);W.postMessage({id,gray:g,w,h,single},[g.buffer])};
+const paint=()=>{const o=$('out');o.replaceChildren(...R.filter(l=>l.length).map(l=>{const e=document.createElement('p');l.forEach((r,j)=>{if(!r)return;if(j&&!/^[।,?!.:]+$/.test(r.text))e.append(' ');if(r.conf<.5&&r.text){const m=document.createElement('mark');m.textContent=r.text;e.append(m)}else e.append(r.text)});return e}))};
+W.onmessage=e=>{const m=e.data;if(m.id!==id)return;
+ if(m.polys){R=m.polys.map(()=>[]);tot=R.length;if(!tot){$('stat').textContent='কোনো লেখা পেলাম না';return}c.lineWidth=Math.max(1.5,cv.width/400);c.strokeStyle='#e0218a';for(const[x,y,w,h,a]of m.polys){c.save();c.translate(x,y);c.rotate(a);c.strokeRect(-w/2,-h/2,w,h);c.restore()}$('stat').textContent=bn(tot)+'টি জায়গায় লেখা পেয়েছি';return}
+ if(m.boxes){R=m.boxes.map(()=>[]);tot=R.length;if(!tot){$('stat').textContent='কোনো লেখা পেলাম না';return}if($('write').hidden){c.lineWidth=Math.max(1.5,cv.width/500);c.strokeStyle='#1f4fa3';m.boxes.forEach(b=>c.strokeRect(b[0]-2,b[1]-2,b[2]-b[0]+4,b[3]-b[1]+4))}$('stat').textContent=bn(tot)+'টি লাইন পেয়েছি';return}
+ if(m.done){$('stat').textContent=bn(R.flat().length)+'টি শব্দ, '+bn(Math.max(1,Math.round((Date.now()-t0)/1000)))+' সেকেন্ড';return}
+ R[m.i]=m.words;n++;$('stat').textContent='পড়ছি: '+bn(n)+' / '+bn(tot);paint()};
+const mode=k=>{$('write').hidden=k!=='draw';$('shot').hidden=k==='draw';$('kind').hidden=k!=='pic';$('draw').setAttribute('aria-pressed',k==='draw')};
+let pic=null;const kind=s=>{$('kp').setAttribute('aria-pressed',!s);$('ks').setAttribute('aria-pressed',s)};
+const run=scene=>{const i=pic,s=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),w=Math.round(i.naturalWidth*s),h=Math.round(i.naturalHeight*s);kind(scene);if(!scene){const k2=straight(i,w,h);cv.width=k2.width;cv.height=k2.height;c.drawImage(k2,0,0);return go(c,cv.width,cv.height)}
+ cv.width=w;cv.height=h;c.fillStyle='#fff';c.fillRect(0,0,w,h);c.imageSmoothingQuality='high';c.drawImage(i,0,0,w,h);const d=c.getImageData(0,0,w,h).data;id++;R=[];n=tot=0;t0=Date.now();$('out').replaceChildren();$('stat').textContent='ছবিতে লেখা খুঁজছি, কয়েক সেকেন্ড লাগবে';W.postMessage({id,rgba:d,w,h},[d.buffer])};
+const guess=i=>{const s=Math.min(1,400/Math.max(i.naturalWidth,i.naturalHeight)),k=document.createElement('canvas'),w=k.width=Math.max(1,Math.round(i.naturalWidth*s)),h=k.height=Math.max(1,Math.round(i.naturalHeight*s)),x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);return ScenePage.poster(x.getImageData(0,0,w,h).data,w,h)>.12};
+$('kp').onclick=()=>pic&&run(false);$('ks').onclick=()=>pic&&run(true);
+const load=(src,k)=>{const i=new Image;i.onload=()=>{mode(k);pic=i;run(k==='pic'&&guess(i))};i.onerror=()=>{$('stat').textContent='ছবিটা খোলা গেল না, JPG বা PNG দিন'};i.src=src};
+$('pic').onchange=e=>{const f=e.target.files[0];if(f)load(URL.createObjectURL(f),'pic');e.target.value=''};
+const clr=()=>{p.fillStyle='#fff';p.fillRect(0,0,900,420)};clr();$('wipe').onclick=()=>{clr();id++;$('out').replaceChildren();$('stat').textContent='একটা শব্দ বা ছোট লাইন লিখুন'};
+$('draw').onclick=()=>{mode('draw');$('wipe').onclick()};
+let last,tm;const at=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*420/r.height]},ln=(a,b)=>{p.strokeStyle='#111';p.lineWidth=13;p.lineCap=p.lineJoin='round';p.beginPath();p.moveTo(...a);p.lineTo(...b);p.stroke()};
+pad.onpointerdown=e=>{e.preventDefault();clearTimeout(tm);try{pad.setPointerCapture(e.pointerId)}catch{}last=at(e);ln(last,last)};pad.onpointermove=e=>{if(last){const q=at(e);ln(last,q);last=q}};pad.onpointerup=pad.onpointercancel=()=>{if(last){last=null;tm=setTimeout(()=>go(p,900,420,true),700)}};
+$('copy').onclick=async()=>{const t=[...$('out').children].map(e=>e.textContent).join('\n')||$('out').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='কপি হয়েছে'}catch{const s=getSelection(),r=document.createRange();r.selectNodeContents($('out'));s.removeAllRanges();s.addRange(r);$('copy').textContent='বাছাই করা আছে, কপি চাপুন'}setTimeout(()=>$('copy').textContent='কপি করুন',2200)};
+$('draw').onclick();
+}</script></body></html>
