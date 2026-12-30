@@ -8,6 +8,7 @@ version = "0.4.1"
 description = "Offline OCR for handwritten Bangla"
 readme = "README.md"
 license = "Apache-2.0"
+authors = [{ name = "MD. Mahfuz Ahmed" }]
 requires-python = ">=3.9"
 dependencies = ["numpy", "onnxruntime", "opencv-python-headless"]
 

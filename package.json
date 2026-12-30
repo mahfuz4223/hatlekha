@@ -6,6 +6,7 @@
   "files": ["js", "models", "NOTICE"],
   "scripts": { "test": "node tests/test.js" },
   "keywords": ["bangla", "bengali", "ocr", "handwriting", "offline"],
+  "author": "MD. Mahfuz Ahmed (https://github.com/mahfuz4223)",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/mahfuz4223/hatlekha.git" }
 }
