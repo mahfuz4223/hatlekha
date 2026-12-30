@@ -277,7 +277,7 @@ That file also has the line finding and decoding steps to port. The model writes
 
 ## Limits
 
-- Bangla only. It does not read English.
+- Bangla only for now. English support is coming soon.
 - Weak on ruled paper, crossed-out words and very cursive writing.
 - An unfamiliar name can be replaced by a similar known word. Have a person check medical, legal or financial papers.
 
