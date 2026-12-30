@@ -296,6 +296,10 @@ That file also has the line finding and decoding steps to port. The model writes
 
 Found a page it reads badly? Open an issue with the photo and the correct text, as long as the photo is yours to share and has no private details.
 
+## Credits
+
+Created by [MD. Mahfuz Ahmed](https://github.com/mahfuz4223). Built with help from Claude on the code and the repository.
+
 ## License
 
 Code and OCR model: [Apache 2.0](LICENSE). The word-list files are CC BY-SA 4.0. If you ship the models in your app, include [NOTICE](NOTICE). Sample image credits are there too.
