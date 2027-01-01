@@ -4,7 +4,7 @@ const { BanglaOCR } = require('./bangla-ocr.js'), { BanglaPage } = require('./ba
 const M = path.join(__dirname, '..', 'models');
 const buf = f => { const b = fs.readFileSync(path.join(M, f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
 
-function load() { return new BanglaOCR(buf('bangla-ocr.bin'), fs.readFileSync(path.join(M, 'words.txt'), 'utf8').split('\n'), buf('pairs.bin')); }
+function load() { return new BanglaOCR(buf('bangla-ocr.bin'), fs.readFileSync(path.join(M, 'words.txt'), 'utf8').split(/\r?\n/), buf('pairs.bin')); }
 
 // gray: Uint8Array, one byte per pixel, 0 = black, 255 = white
 function readLines(ocr, gray, w, h) {

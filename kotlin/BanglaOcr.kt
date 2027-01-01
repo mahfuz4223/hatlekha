@@ -148,7 +148,7 @@ class BanglaOcr(model: InputStream, words: List<String>? = null) {
             if (useWords && lex != null) {
                 val m = s.trimStart('(', '"', '\'', '=', '+', ':', '৳').trimEnd('।', ',', '?', '!', '.', '/', '-', '(', ')', '%', ':', '=', '+', '৳', '"', '\'')
                 val r = lex[m]
-                if (m.isEmpty() || m[0] in '০'..'৯') q += LEX * .6 else if (r != null) q += LEX - RANK * log10(1.0 + r)
+                if (m.isEmpty() || m[0] in '০'..'৯' || LATIN.matches(m)) q += LEX * .6 else if (r != null) q += LEX - RANK * log10(1.0 + r)
             }
             if (q > score) { best = s; score = q; prob = p }
         }
@@ -192,6 +192,7 @@ class BanglaOcr(model: InputStream, words: List<String>? = null) {
     companion object {
         private const val LEX = 6.0
         private const val RANK = 0.3
+        private val LATIN = Regex("[A-Za-z0-9&@]+")
         private const val CONS = "(?:[\u0995-\u09b9\u09dc\u09dd\u09df]\u09cd)*[\u0995-\u09b9\u09dc\u09dd\u09df]"
         private val ENC = Regex("($CONS)([\u09bf\u09c7\u09c8])")
         private val DEC = Regex("([\u09bf\u09c7\u09c8])($CONS)")

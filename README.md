@@ -32,7 +32,7 @@ We looked for a model we could simply drop into an Android app, and kept hitting
 
 So we built a small one. The model is trained for one job, reading handwritten Bangla, and everything else was kept out to keep it light. You can bundle it in your app, and your users never need an account, an API key or a connection.
 
-Large models can do things HatLekha cannot, such as reading English or mixed layouts. We have not compared accuracy with them. Choose HatLekha when size, cost or privacy matters most.
+Large models can do things HatLekha cannot, such as reading mixed layouts or long English text. We have not compared accuracy with them. Choose HatLekha when size, cost or privacy matters most.
 
 <sub>Checked in December 2026.</sub>
 
@@ -58,9 +58,9 @@ HatLekha is a building block for developers, not a finished app.
 
 Real output from the JavaScript version, not edited. Mistakes are underlined in red.
 
-![Second sample: handwriting on the left, output on the right, with three mistakes underlined](docs/sample-2.png)
+![Second sample: handwriting on the left, output on the right, with five mistakes underlined](docs/sample-2.png)
 
-In the first sample at the top, the only mistake is an English name, because the model reads Bangla only. These pages are fairly neat. Slanted, crowded pages come out worse, as [Accuracy](#accuracy) explains.
+The first sample at the top, which has an English name in the last line, came out with no mistakes. These pages are fairly neat. Slanted, crowded pages come out worse, as [Accuracy](#accuracy) explains.
 
 ## Install
 
@@ -88,19 +88,22 @@ Measured on handwriting from people whose writing was not used in training.
 
 | Test | Words correct | Character error |
 |---|---|---|
-| 40 full pages | **89.3%** | 6.7% |
-| 1,000 single words | **92.8%** | not listed |
-| 477 phone photos from 457 people | **86.0%** | 6.0% |
+| 40 full pages | **90.0%** | 5.0% |
+| 1,000 single words | **93.3%** | 2.2% |
+| 477 phone photos from 457 people | **85.9%** | 6.1% |
+| English words inside Bangla pages | **84.6%** (77 of 91) | not listed |
+
+The first three rows count Bangla words. Compared with v0.4.1, pages and single words went up (from 89.3% and 92.8%) and phone photos stayed about the same (from 86.0%).
 
 The table is for the JavaScript version. On the same 1,000 words, all three versions are nearly equal:
 
 | JavaScript | Python | Kotlin |
 |---|---|---|
-| 92.8% | 92.5% | 92.7% |
+| 93.3% | 93.5% | 93.4% |
 
 On full pages, Python and Kotlin can score lower than JavaScript, because only JavaScript straightens slanted lines and uses neighbouring words.
 
-Some word-list settings were tuned on these tests, so expect slightly lower results in real use. Hard pages can score far lower: in a check of three sample pages, one came out at about 41%. An earlier version scored about 70% on pages from a completely different source.
+Some word-list settings were tuned on these tests, so expect slightly lower results in real use. Hard pages can score far lower: in a check of three sample pages, one came out at about 45%. An earlier version scored about 70% on pages from a completely different source.
 
 ### Speed
 
@@ -110,7 +113,7 @@ One full page of about 160 words, on one server CPU, including start-up:
 |---|---|---|
 | 1.3 s | 9 s | 13 s |
 
-The Android code compiles, but it has not been tested on a real phone yet, so phone speed is unknown. Run it on a background thread or Web Worker.
+On a real phone it is slower. With v0.4.1, which has a network of the same size, a Xiaomi 24115RA8EC (Android 16) took 15 to 25 seconds for a full page and about 1 second to load. Run it on a background thread or Web Worker.
 
 ## Use it in your project
 
@@ -215,7 +218,7 @@ const ready = Promise.all([
   get('bangla-ocr.bin').then(r => r.arrayBuffer()),
   get('words.txt').then(r => r.text()),
   get('pairs.bin').then(r => r.arrayBuffer()),
-]).then(([model, words, pairs]) => new BanglaOCR(model, words.split('\n'), pairs));
+]).then(([model, words, pairs]) => new BanglaOCR(model, words.split(/\r?\n/), pairs));
 
 document.getElementById('photo').onchange = async e => {
   const ocr = await ready, img = await createImageBitmap(e.target.files[0]);
@@ -277,7 +280,7 @@ That file also has the line finding and decoding steps to port. The model writes
 
 ## Limits
 
-- Bangla only for now. English support is coming soon.
+- English works best as a few words inside Bangla text. Writing that is only in English comes out much worse: about 58% of words correct on our test lines.
 - Weak on ruled paper, crossed-out words and very cursive writing.
 - An unfamiliar name can be replaced by a similar known word. Have a person check medical, legal or financial papers.
 

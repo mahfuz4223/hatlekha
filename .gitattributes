@@ -1,0 +1,6 @@
+# keep LF everywhere: a CRLF word list does not match
+* text=auto eol=lf
+*.bin binary
+*.onnx binary
+*.png binary
+*.zip binary

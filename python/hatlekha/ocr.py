@@ -2,7 +2,7 @@
    hatlekha page.jpg"""
 import math, os, re, sys, cv2, numpy as np, onnxruntime as ort
 HERE = next(d for d in (os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models'), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'models')) if os.path.isdir(d))
-CH = 'অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ\u09dc\u09dd\u09dfৎংঃঁািীুূৃেৈৗ্০১২৩৪৫৬৭৮৯।,?!./-()%:=+৳"\' '
+CH = 'অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ\u09dc\u09dd\u09dfৎংঃঁািীুূৃেৈৗ্০১২৩৪৫৬৭৮৯।,?!./-()%:=+৳"\'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&@ '
 K = '((?:[\u0995-\u09b9\u09dc\u09dd\u09df]\u09cd)*[\u0995-\u09b9\u09dc\u09dd\u09df])'; V = '([\u09bf\u09c7\u09c8])'
 def enc(t):
     for a, b in (('\u09a1\u09bc', '\u09dc'), ('\u09a2\u09bc', '\u09dd'), ('\u09af\u09bc', '\u09df'), ('\u09cb', '\u09c7\u09be'), ('\u09cc', '\u09c7\u09d7')): t = t.replace(a, b)
@@ -45,7 +45,7 @@ class BanglaOCR:
             B = dict(sorted(N.items(), key=lambda e: -add(*e[1]))[:beam])
         best = None
         for t, e in B.items():
-            p = add(*e); m = t.lstrip('("\'=+:৳').rstrip('।,?!./-()%:=+৳"\''); q = p + (3.6 if not m or m[0] in '০১২৩৪৫৬৭৮৯' else 6 - .3 * math.log10(1 + s.lex[m]) if m in s.lex else 0)
+            p = add(*e); m = t.lstrip('("\'=+:৳').rstrip('।,?!./-()%:=+৳"\''); q = p + (3.6 if not m or m[0] in '০১২৩৪৫৬৭৮৯' or re.fullmatch('[A-Za-z0-9&@]+', m) else 6 - .3 * math.log10(1 + s.lex[m]) if m in s.lex else 0)
             if best is None or q > best[1]: best = (t, q, p)
         return dec(best[0]), math.exp(min(0, best[2]))
     def page(s, path):

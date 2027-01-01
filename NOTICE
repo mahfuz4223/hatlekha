@@ -16,6 +16,9 @@ models/bangla-ocr.bin, models/bangla-ocr.onnx (and the copy in demo/ocr-models.j
     (CC BY 4.0)
   - Zilla-64, Copyright (c) 2021 Md Mahadi Hasan Nahid, Md Ali Azad, Sushil Singha
     https://github.com/mahadi-nahid/Zilla-64-Dataset (MIT)
+  - GNHK: A Dataset for English Handwriting in the Wild, Alex W. C. Lee,
+    Jonathan Chung, Marco Lee (GoodNotes)
+    https://github.com/GoodNotes/GNHK-dataset (CC BY 4.0)
   CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 models/pairs.bin, models/words.txt (and the copies in demo/ocr-models.js)

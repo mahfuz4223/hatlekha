@@ -80,7 +80,7 @@ this.base = words ? words.length : 0; this.pairs = null;
       B = new Map([...N].sort((a, b) => add(...b[1]) - add(...a[1])).slice(0, beam));
     }
     const C = [...B].map(([s, e]) => [s, add(...e)]).filter(c => c[1] > -Infinity), raw = C[0];
-    const A = C.map(([s, p]) => { const m = s.replace(/^[("'=+:৳]+|[।,?!.\/ \-()%:=+৳"']+$/g, ''); let q = p, id = -1; if (this.lex) { const r = this.lex.get(m); if (/^[০-৯]/.test(m) || !m) q += this.lexBonus * .6; else if (r !== undefined) { q += r < this.base ? this.lexBonus - this.rankCost * Math.log10(1 + r) : this.lexBonus - 2 - this.rankCost * Math.log10(1 + r - this.base); if (m === s) id = r; } } return { s, p, q, id }; }).sort((a, b) => b.q - a.q);
+    const A = C.map(([s, p]) => { const m = s.replace(/^[("'=+:৳]+|[।,?!.\/ \-()%:=+৳"']+$/g, ''); let q = p, id = -1; if (this.lex) { const r = this.lex.get(m); if (/^[A-Za-z0-9&@]+$/.test(m) || /^[০-৯]/.test(m) || !m) q += this.lexBonus * .6; else if (r !== undefined) { q += r < this.base ? this.lexBonus - this.rankCost * Math.log10(1 + r) : this.lexBonus - 2 - this.rankCost * Math.log10(1 + r - this.base); if (m === s) id = r; } } return { s, p, q, id }; }).sort((a, b) => b.q - a.q);
     return this.show(A[0], A.slice(0, 6), raw[0]);
   }
   show(a, alt, raw) { return { text: BanglaOCR.dec(a.s), conf: Math.exp(Math.min(0, a.p)), raw: BanglaOCR.dec(raw), alt, rs: raw }; }
@@ -125,7 +125,7 @@ this.base = words ? words.length : 0; this.pairs = null;
     const px = t => Math.max(0, Math.min(w - 1, Math.round((t * f.W / L.length - 4) / f.s + f.x0)));      // কলাম -> ছবির x
     const end = () => { if (q.length) out.push({ ...this.decode(q), x0: px(a - 1), x1: px(e + 3) }); q = []; };
     L.forEach((z, t) => { let k = 0; for (let i = 1; i < z.length; i++) if (z[i] > z[k]) k = i; if (k === sp) end(); else { if (k) { if (!q.some(v => v.on)) a = t; e = t; z.on = 1; } q.push(z); } }); end();
-    return this.context(out).map(({ alt, rs, ...d }) => ({ ...d, text: d.text.trim().replace(/^ঃ$/, ':'), raw: d.raw.trim() })).filter(d => /[\u0985-\u09b9\u09ce\u09dc-\u09df০-৯।,?!.:\/\-()%=+৳"']/.test(d.text));
+    return this.context(out).map(({ alt, rs, ...d }) => ({ ...d, text: d.text.trim().replace(/^ঃ$/, ':'), raw: d.raw.trim() })).filter(d => /[A-Za-z0-9&@\u0985-\u09b9\u09ce\u09dc-\u09df০-৯।,?!.:\/\-()%=+৳"']/.test(d.text));
   }
   word(ink, w, h) { const f = this.fit(ink, w, h); return f ? this.decode(this.logits(f.x, f.W)) : null; }
 }
